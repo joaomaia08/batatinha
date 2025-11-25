@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EletroHome - Mini Loja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>EletroHome</h1>
+  <input type="text" id="pesquisa" placeholder="🔍 Buscar produto..." onkeyup="filtrarProdutos()">
+  <nav>
+    <button id="btnCarrinho" onclick="abrirCarrinho()">🛒 Carrinho</button>
+  </nav>
+</header>
+
+<main>
+  <section id="produtos">
+    <h2>Nossos Produtos</h2>
+    <div class="lista-produtos" id="listaProdutos"></div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 EletroHome — Mini Loja de Eletrodomésticos</p>
+</footer>
+
+<!-- Modal do Carrinho -->
+<div id="modalCarrinho" class="modal">
+  <div class="modal-content">
+    <button class="fechar" onclick="fecharCarrinho()">&times;</button>
+    <h2>🛒 Seu Carrinho</h2>
+    <ul id="itensCarrinho"></ul>
+    <p id="total"></p>
+    <button class="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+  </div>
+</div>
+
+<!-- Modal de Pagamento -->
+<div id="modalPagamento" class="modal">
+  <div class="modal-content">
+    <button class="fechar" onclick="fecharPagamento()">&times;</button>
+    <h2>💳 Pagamento</h2>
+
+    <div class="tabs">
+      <button class="tab-btn" onclick="abrirAba('abaPix')">PIX</button>
+      <button class="tab-btn" onclick="abrirAba('abaCartao')">Cartão</button>
+      <button class="tab-btn" onclick="abrirAba('abaWhatsapp')">WhatsApp</button>
+    </div>
+
+    <!-- PIX -->
+    <div id="abaPix" class="tab-content">
+      <h3>Pagamento via PIX</h3>
+      <p>Copie a chave abaixo:</p>
+      <input type="text" id="pixChave" value="16982387770" readonly>
+      <button onclick="copiarPix()">Copiar Chave PIX</button>
+      <button class="pagar" onclick="confirmarPagamento()">Confirmar Pagamento</button>
+    </div>
+
+    <!-- CARTÃO -->
+    <div id="abaCartao" class="tab-content" style="display:none;">
+      <h3>Pagamento com Cartão</h3>
+
+      <label>Número do Cartão</label>
+      <input type="text" id="cartaoNumero" maxlength="19" placeholder="0000 0000 0000 0000">
+
+      <label>Validade</label>
+      <input type="text" id="cartaoValidade" maxlength="5" placeholder="MM/AA">
+
+      <label>CVV</label>
+      <input type="text" id="cartaoCVV" maxlength="3" placeholder="123">
+
+      <button class="pagar" onclick="validarCartao()">Pagar</button>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div id="abaWhatsapp" class="tab-content" style="display:none;">
+      <h3>Finalizar pelo WhatsApp</h3>
+      <p>Clique abaixo para enviar o pedido:</p>
+
+      <a id="linkWhatsapp" href="#" target="_blank">
+        <button class="pagar">Enviar Pedido</button>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
